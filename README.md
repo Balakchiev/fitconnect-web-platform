@@ -1,4 +1,4 @@
-# fitconnect-web-platform
+
 # FitConnect Web Platform
 
 A web platform for [brief description of what FitConnect does].
