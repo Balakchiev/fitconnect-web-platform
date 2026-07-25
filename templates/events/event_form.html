@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  form p label {
+    display: block;        /* label on its own line */
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  form p input,
+  form p select,
+  form p textarea {
+    display: block;        /* field starts under the label, all left-aligned */
+    width: 320px;
+  }
+  form p textarea {
+    height: 110px;
+  }
+</style>
+
+<h2>Create an event</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Create event</button>
+</form>
+{% endblock %}
