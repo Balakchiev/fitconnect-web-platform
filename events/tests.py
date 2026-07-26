@@ -76,3 +76,26 @@ class EventModelTests(TestCase):
     def test_detail_page_404_for_missing_event(self):
         response = self.client.get("/events/9999/")
         self.assertEqual(response.status_code, 404)
+
+    def test_organiser_can_edit_event(self):
+        self.client.force_login(self.organiser)
+        response = self.client.get(f"/events/{self.event.pk}/edit/")
+        self.assertEqual(response.status_code, 200)
+
+    def test_other_user_cannot_edit_event(self):
+        other = User.objects.create_user("other", password="testpass123")
+        self.client.force_login(other)
+        response = self.client.get(f"/events/{self.event.pk}/edit/")
+        self.assertEqual(response.status_code, 403)
+
+    def test_edit_updates_event_title(self):
+        self.client.force_login(self.organiser)
+        self.client.post(f"/events/{self.event.pk}/edit/", {
+            "title": "Evening Yoga",
+            "event_type": "yoga",
+            "location": "City Park",
+            "starts_at": self.event.starts_at.strftime("%Y-%m-%dT%H:%M"),
+            "capacity": 2,
+        })
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.title, "Evening Yoga")
