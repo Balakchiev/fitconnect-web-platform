@@ -1,10 +1,8 @@
-from django.shortcuts import render
-
-# Create your views here.
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import EventForm
+from .models import Event
 
 
 @login_required
@@ -19,3 +17,8 @@ def event_create(request):
     else:
         form = EventForm()
     return render(request, "events/event_form.html", {"form": form})
+
+
+def event_detail(request, pk):
+    event = get_object_or_404(Event, pk=pk)
+    return render(request, "events/event_detail.html", {"event": event})

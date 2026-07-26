@@ -67,3 +67,12 @@ class EventModelTests(TestCase):
         )
         titles = list(Event.objects.values_list("title", flat=True))
         self.assertEqual(titles, ["Sunrise Yoga", "Later Hike"])
+
+    def test_detail_page_shows_event(self):
+        response = self.client.get(f"/events/{self.event.pk}/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Sunrise Yoga")
+
+    def test_detail_page_404_for_missing_event(self):
+        response = self.client.get("/events/9999/")
+        self.assertEqual(response.status_code, 404)
