@@ -38,3 +38,14 @@ def event_edit(request, pk):
     else:
         form = EventForm(instance=event)
     return render(request, "events/event_form.html", {"form": form, "editing": True})
+
+
+@login_required
+def event_delete(request, pk):
+    event = get_object_or_404(Event, pk=pk)
+    if event.organiser != request.user:
+        return HttpResponseForbidden("You can only delete your own events.")
+    if request.method == "POST":
+        event.delete()
+        return redirect("home")
+    return render(request, "events/event_confirm_delete.html", {"event": event})

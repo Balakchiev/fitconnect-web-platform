@@ -99,3 +99,16 @@ class EventModelTests(TestCase):
         })
         self.event.refresh_from_db()
         self.assertEqual(self.event.title, "Evening Yoga")
+
+    def test_organiser_can_delete_event(self):
+        self.client.force_login(self.organiser)
+        response = self.client.post(f"/events/{self.event.pk}/delete/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Event.objects.count(), 0)
+
+    def test_other_user_cannot_delete_event(self):
+        other = User.objects.create_user("other", password="testpass123")
+        self.client.force_login(other)
+        response = self.client.post(f"/events/{self.event.pk}/delete/")
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(Event.objects.count(), 1)

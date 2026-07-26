@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5e2fa9bd-a4fc-4944-8dd9-18c8c9cb9713" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/templates/events/event_confirm_delete.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/tests.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/urls.py" afterDir="false" />
@@ -62,7 +63,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/BM-17-edit-event",
+    "git-widget-placeholder": "feature/BM-18-delete-event",
     "last_opened_file_path": "C:/Users/Yoo/PycharmProjects/petstagram",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
