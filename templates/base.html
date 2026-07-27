@@ -46,7 +46,7 @@
 <nav>
     <a href="/">FitConnect</a>
     <a href="/">Home</a>
-    <a href="#">Events</a>
+    <a href="{% url 'event_list' %}">Events</a>
 
    {% if user.is_authenticated %}
     <a href="#">Dashboard</a>
