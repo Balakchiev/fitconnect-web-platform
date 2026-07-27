@@ -18,11 +18,14 @@ def dashboard(request):
         organiser=request.user
     )
 
+    next_event = joined_events.order_by("starts_at").first()
+
     return render(
         request,
         "dashboard.html",
         {
             "joined_events": joined_events,
             "created_events": created_events,
+            "next_event": next_event,
         },
     )

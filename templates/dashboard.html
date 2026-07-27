@@ -3,6 +3,17 @@
 {% block content %}
 <h1>Dashboard</h1>
 
+{% if next_event %}
+<div style="background:#fff3cd; border:1px solid #ffeeba; padding:15px; margin-bottom:20px; border-radius:6px;">
+    <strong>Reminder</strong><br>
+
+    Your next event is
+    <strong>{{ next_event.title }}</strong>
+    on
+    {{ next_event.starts_at }}.
+</div>
+{% endif %}
+
 <h2>My Joined Events</h2>
 
 {% if joined_events %}
