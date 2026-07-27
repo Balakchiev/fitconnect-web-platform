@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5e2fa9bd-a4fc-4944-8dd9-18c8c9cb9713" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/events/management/commands/seed_demo.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/tests.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,7 +60,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/BM-event-management-tests",
+    "git-widget-placeholder": "feature/BM-demo-data",
     "last_opened_file_path": "C:/Users/Yoo/PycharmProjects/petstagram",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
