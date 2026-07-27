@@ -6,21 +6,43 @@
 <h2>My Joined Events</h2>
 
 {% if joined_events %}
-    <ul>
-        {% for event in joined_events %}
-            <li>
-                <strong>{{ event.title }}</strong><br>
-                {{ event.location }}<br>
-                {{ event.starts_at }}
+<ul>
+    {% for event in joined_events %}
+        <li>
+            <strong>{{ event.title }}</strong><br>
+            {{ event.location }}<br>
+            {{ event.starts_at }}
 
-                <br><br>
+            <br><br>
 
-                <a href="{% url 'event_detail' event.pk %}">View Event</a>
-            </li>
-        {% endfor %}
-    </ul>
+            <a href="{% url 'event_detail' event.pk %}">View Event</a>
+        </li>
+    {% endfor %}
+</ul>
 {% else %}
-    <p>You have not joined any events yet.</p>
+<p>You have not joined any events yet.</p>
+{% endif %}
+
+<hr>
+
+<h2>My Created Events</h2>
+
+{% if created_events %}
+<ul>
+    {% for event in created_events %}
+        <li>
+            <strong>{{ event.title }}</strong><br>
+            {{ event.location }}<br>
+            {{ event.starts_at }}
+
+            <br><br>
+
+            <a href="{% url 'event_detail' event.pk %}">View Event</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>You have not created any events yet.</p>
 {% endif %}
 
 {% endblock %}

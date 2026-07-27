@@ -14,10 +14,15 @@ def dashboard(request):
         rsvps__user=request.user
     ).distinct()
 
+    created_events = Event.objects.filter(
+        organiser=request.user
+    )
+
     return render(
         request,
         "dashboard.html",
         {
             "joined_events": joined_events,
+            "created_events": created_events,
         },
     )
