@@ -2,11 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="5e2fa9bd-a4fc-4944-8dd9-18c8c9cb9713" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/templates/events/event_confirm_delete.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/events/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/events/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/events/views.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,22 +26,22 @@
     &quot;assignee&quot;: &quot;Yosif43&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Balakchiev/fitconnect-web-platform.git",
-    "accountId": "2a47cc08-deac-48b0-8a0e-ad9cfd0af63a"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Balakchiev/fitconnect-web-platform.git&quot;,
+    &quot;accountId&quot;: &quot;2a47cc08-deac-48b0-8a0e-ad9cfd0af63a&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "Balakchiev",
-    "repository": "fitconnect-web-platform"
+    &quot;owner&quot;: &quot;Balakchiev&quot;,
+    &quot;repository&quot;: &quot;fitconnect-web-platform&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -63,7 +60,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/BM-18-delete-event",
+    "git-widget-placeholder": "feature/BM-event-management-tests",
     "last_opened_file_path": "C:/Users/Yoo/PycharmProjects/petstagram",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
