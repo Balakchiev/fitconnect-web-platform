@@ -156,3 +156,147 @@ class EventModelTests(TestCase):
         response = self.client.get(f"/events/{self.event.pk}/delete/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Sunrise Yoga")
+
+class RsvpAndDashboardTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+         username="boryana",
+         password="testpass123",
+        )
+
+        self.other_user = User.objects.create_user(
+        username="mario",
+        password="testpass123",
+        )
+
+        self.joined_event = Event.objects.create(
+        organiser=self.other_user,
+        title="Morning Run",
+        event_type="running",
+        location="Reading Park",
+        starts_at=future(days=2),
+        capacity=10,
+        )
+
+        self.created_event = Event.objects.create(
+        organiser=self.user,
+        title="Evening Yoga",
+        event_type="yoga",
+        location="Community Centre",
+        starts_at=future(days=5),
+        capacity=12,
+         )
+
+    def test_join_event_creates_rsvp(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+        f"/events/{self.joined_event.pk}/join/"
+            )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+        Rsvp.objects.filter(
+        user=self.user,
+        event=self.joined_event,
+        ).exists()
+        )
+
+    def test_join_event_does_not_create_duplicate_rsvp(self):
+        self.client.force_login(self.user)
+
+        self.client.post(
+        f"/events/{self.joined_event.pk}/join/"
+        )
+        self.client.post(
+        f"/events/{self.joined_event.pk}/join/"
+        )
+
+        self.assertEqual(
+        Rsvp.objects.filter(
+        user=self.user,
+        event=self.joined_event,
+        ).count(),
+         1,
+         )
+
+    def test_cancel_rsvp_removes_rsvp(self):
+        Rsvp.objects.create(
+         user=self.user,
+        event=self.joined_event,
+        )
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+                    f"/events/{self.joined_event.pk}/cancel/"
+                )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(
+                    Rsvp.objects.filter(
+                        user=self.user,
+                        event=self.joined_event,
+                    ).exists()
+                )
+
+    def test_dashboard_requires_login(self):
+        response = self.client.get("/dashboard/")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("login", response.url)
+
+    def test_dashboard_displays_joined_events(self):
+        Rsvp.objects.create(
+        user=self.user,
+        event=self.joined_event,
+        )
+        self.client.force_login(self.user)
+
+        response = self.client.get("/dashboard/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Morning Run")
+        self.assertIn(
+        self.joined_event,
+                    response.context["joined_events"],
+                )
+
+    def test_dashboard_displays_created_events(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get("/dashboard/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Evening Yoga")
+        self.assertIn(
+        self.created_event,
+                    response.context["created_events"],
+                )
+
+    def test_dashboard_displays_next_event_reminder(self):
+        Rsvp.objects.create(
+        user=self.user,
+        event=self.joined_event,
+            )
+        self.client.force_login(self.user)
+
+        response = self.client.get("/dashboard/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+
+         response.context["next_event"],
+
+        self.joined_event,
+                )
+        self.assertContains(response, "Reminder")
+        self.assertContains(response, "Morning Run")
+
+    def test_dashboard_has_no_reminder_without_joined_events(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get("/dashboard/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.context["next_event"])
+        self.assertNotContains(response, "<strong>Reminder</strong>")
