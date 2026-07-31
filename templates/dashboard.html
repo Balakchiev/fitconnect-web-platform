@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+{% if next_event %}
+<div style="background:#fff3cd; border:1px solid #ffeeba; padding:15px; margin-bottom:20px; border-radius:6px;">
+    <strong>Reminder</strong><br>
+
+    Your next event is
+    <strong>{{ next_event.title }}</strong>
+    on
+    {{ next_event.starts_at }}.
+</div>
+{% endif %}
+
+<h2>My Joined Events</h2>
+
+{% if joined_events %}
+<ul>
+    {% for event in joined_events %}
+        <li>
+            <strong>{{ event.title }}</strong><br>
+            {{ event.location }}<br>
+            {{ event.starts_at }}
+
+            <br><br>
+
+            <a href="{% url 'event_detail' event.pk %}">View Event</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>You have not joined any events yet.</p>
+{% endif %}
+
+<hr>
+
+<h2>My Created Events</h2>
+
+{% if created_events %}
+<ul>
+    {% for event in created_events %}
+        <li>
+            <strong>{{ event.title }}</strong><br>
+            {{ event.location }}<br>
+            {{ event.starts_at }}
+
+            <br><br>
+
+            <a href="{% url 'event_detail' event.pk %}">View Event</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>You have not created any events yet.</p>
+{% endif %}
+
+{% endblock %}
