@@ -6,11 +6,25 @@
 {% if events %}
 <ul>
     {% for event in events %}
-    <li>
-        <strong>{{ event.title }}</strong><br>
-        {{ event.location }}<br>
-        {{ event.starts_at }}
-    </li>
+        <li>
+            <strong>{{ event.title }}</strong><br>
+            {{ event.location }}<br>
+            {{ event.starts_at }}
+
+            <br><br>
+
+           {% if event.id in joined_events %}
+    <form method="post" action="{% url 'cancel_rsvp' event.id %}">
+        {% csrf_token %}
+        <button type="submit">Cancel RSVP</button>
+    </form>
+{% else %}
+    <form method="post" action="{% url 'join_event' event.id %}">
+        {% csrf_token %}
+        <button type="submit">Join Event</button>
+    </form>
+{% endif %}
+        </li>
     {% endfor %}
 </ul>
 {% else %}

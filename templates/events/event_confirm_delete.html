@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Delete event</h2>
+<p>Are you sure you want to delete <strong>{{ event.title }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" style="background-color:red;color:white;padding:8px 16px;">Yes, delete</button>
+  <a href="{% url 'event_detail' event.pk %}" style="margin-left:10px;">Cancel</a>
+</form>
+{% endblock %}
