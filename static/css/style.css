@@ -1,0 +1,454 @@
+/* ==========================
+   GLOBAL
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+nav {
+    height: 90px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 220px 1fr 120px;
+    align-items: center;
+    padding: 0 50px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo a {
+    color: #222;
+    font-size: 30px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+}
+
+.menu a,
+.actions a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.actions a:hover {
+    color: #18bcbc;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+}
+
+.btn-nav {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #18bcbc;
+    color: #ffffff !important;
+    border-radius: 10px;
+}
+
+.btn-nav:hover {
+    background: #129999;
+    color: #ffffff !important;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #18bcbc;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #129999;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+/* ==========================
+   FOOTER
+========================== */
+
+.site-footer {
+    margin-top: 80px;
+    padding: 45px 40px;
+    background: #17242d;
+    color: #ffffff;
+}
+
+.footer-inner {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.footer-brand h3 {
+    margin-bottom: 6px;
+    font-size: 25px;
+}
+
+.footer-brand p,
+.footer-copy p {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #18bcbc;
+}
+
+.footer-copy {
+    text-align: right;
+}
+
+@media (max-width: 750px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+    }
+
+    .footer-copy {
+        text-align: center;
+    }
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background-image: url("../images/hero.jpeg");
+    background-size: contain;
+    background-position: center 20%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(12, 25, 35, 0.88) 0%,
+        rgba(12, 25, 35, 0.65) 50%,
+        rgba(12, 25, 35, 0.2) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    padding: 70px;
+    color: #ffffff;
+}
+
+.hero-label {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    max-width: 570px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-primary {
+    background: #18bcbc;
+    color: #ffffff;
+}
+
+.hero-primary:hover {
+    background: #129999;
+    transform: translateY(-2px);
+}
+
+.hero-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    backdrop-filter: blur(6px);
+}
+
+.hero-secondary:hover {
+    background: #ffffff;
+    color: #222222;
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   RESPONSIVE HERO
+========================== */
+
+@media (max-width: 700px) {
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .hero {
+        min-height: 500px;
+        border-radius: 18px;
+        background-position: 62% center;
+    }
+
+    .hero-overlay {
+        background: rgba(12, 25, 35, 0.72);
+    }
+
+    .hero-content {
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ==========================
+   FEATURED EVENTS
+========================== */
+
+.featured-events {
+    padding: 85px 0 40px;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-heading span {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #18bcbc;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    margin-bottom: 12px;
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: #667085;
+    font-size: 17px;
+}
+
+.event-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.event-card {
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+}
+
+.event-card-top {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    color: #ffffff;
+    background-size: cover;
+    background-position: center;
+}
+
+.running-card{
+    background:
+        linear-gradient(rgba(15,36,47,.45), rgba(15,36,47,.75)),
+        url("../images/running.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.yoga-card{
+    background:
+        linear-gradient(rgba(15,36,47,.45), rgba(15,36,47,.75)),
+        url("../images/yoga.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.cycling-card{
+    background:
+        linear-gradient(rgba(15,36,47,.45), rgba(15,36,47,.75)),
+        url("../images/cycling.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.event-badge {
+    width: fit-content;
+    margin-bottom: 10px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(5px);
+}
+
+.event-card-top h3 {
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.event-card-body {
+    padding: 25px;
+}
+
+.event-card-body p {
+    margin-bottom: 10px;
+    color: #667085;
+}
+
+.event-card-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    background: #18bcbc;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.event-card-link:hover {
+    background: #129999;
+}
+
+/* ==========================
+   RESPONSIVE EVENT CARDS
+========================== */
+
+@media (max-width: 900px) {
+    .event-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-card {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
