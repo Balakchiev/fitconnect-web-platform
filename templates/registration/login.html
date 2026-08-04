@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Login - FitConnect{% endblock %}
+
+{% block content %}
+<style>
+  form p label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  form p input {
+    display: block;
+    width: 320px;
+  }
+  .form-errors {
+    color: #b00020;
+    margin-bottom: 12px;
+  }
+</style>
+
+<h2>Login</h2>
+
+{% if form.errors %}
+  <p class="form-errors">Your username and password didn't match. Please try again.</p>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">Login</button>
+</form>
+
+<p>Don't have an account? <a href="{% url 'register' %}">Register here</a>.</p>
+{% endblock %}
