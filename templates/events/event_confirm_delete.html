@@ -1,10 +1,22 @@
 {% extends "base.html" %}
+
+{% block title %}Delete event - FitConnect{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
+
 {% block content %}
-<h2>Delete event</h2>
-<p>Are you sure you want to delete <strong>{{ event.title }}</strong>?</p>
-<form method="post">
-  {% csrf_token %}
-  <button type="submit" style="background-color:red;color:white;padding:8px 16px;">Yes, delete</button>
-  <a href="{% url 'event_detail' event.pk %}" style="margin-left:10px;">Cancel</a>
-</form>
+<div class="form-page">
+  <div class="form-card delete-card">
+    <div class="delete-icon">!</div>
+    <h2>Delete this event?</h2>
+    <p>You're about to permanently delete</p>
+    <p><strong>{{ event.title }}</strong></p>
+    <p>This can't be undone, and anyone who joined will lose their RSVP.</p>
+
+    <form method="post" class="delete-actions">
+      {% csrf_token %}
+      <a href="{% url 'event_detail' event.pk %}" class="btn-outline">Cancel</a>
+      <button type="submit" class="btn-danger">Yes, delete it</button>
+    </form>
+  </div>
+</div>
 {% endblock %}

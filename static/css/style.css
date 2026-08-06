@@ -29,7 +29,7 @@ nav {
     height: 90px;
     background: #fff;
     display: grid;
-    grid-template-columns: 220px 1fr 120px;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     padding: 0 50px;
     box-shadow: 0 2px 10px rgba(0,0,0,.08);
@@ -81,6 +81,25 @@ nav {
 
 .link-btn:hover {
     color: #18bcbc;
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.messages .message {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #e6f7f5;
+    color: #0c6b62;
+}
+
+.messages .message.error {
+    background: #fdecea;
+    color: #b00020;
 }
 
 .actions {
@@ -342,7 +361,7 @@ nav {
 .section-heading span {
     display: inline-block;
     margin-bottom: 10px;
-    color: #18bcbc;
+    color: #667085;
     font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
@@ -350,6 +369,7 @@ nav {
 }
 
 .section-heading h2 {
+    color: #667085;
     margin-bottom: 12px;
     font-size: 38px;
     line-height: 1.2;
@@ -471,5 +491,373 @@ nav {
         max-width: 600px;
         width: 100%;
         margin: 0 auto;
+    }
+}
+/* ==========================
+   AUTH / FORM HERO BACKGROUND
+========================== */
+
+body.auth-bg {
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+/* ==========================
+   FORMS (login, register, event create/edit, profile)
+========================== */
+
+.form-page {
+    padding: 60px 0 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    background: rgba(15, 20, 35, 0.4);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    padding: 44px;
+    width: 100%;
+    max-width: 440px;
+    color: #ffffff;
+}
+
+.form-card--wide {
+    max-width: 640px;
+}
+
+.form-card h2 {
+    font-size: 27px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.form-card .form-subtitle {
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14.5px;
+}
+
+.form-card form p {
+    margin-bottom: 20px;
+}
+
+.form-card form p label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.form-card form p label.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.form-card form p input,
+.form-card form p select {
+    display: block;
+    width: 100%;
+    padding: 10px 4px;
+    border: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0;
+    font-size: 15px;
+    font-family: inherit;
+    background: transparent;
+    color: #ffffff;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-card form p textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-card form p input::placeholder,
+.form-card form p textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.form-card form p input:focus,
+.form-card form p select:focus,
+.form-card form p textarea:focus {
+    outline: none;
+    border-color: #18bcbc;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-card form p select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    background-size: 16px;
+}
+
+.form-card form p select option {
+    color: #111;
+}
+
+.form-card form p input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.form-card form p input[type="checkbox"] {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    accent-color: #18bcbc;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.form-card form p .helptext {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 5px;
+}
+
+.form-card form ul.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+    color: #ffb4b4;
+    font-size: 13px;
+}
+
+.form-error-banner {
+    background: rgba(176, 0, 32, 0.25);
+    border: 1px solid rgba(176, 0, 32, 0.55);
+    color: #ffd9d9;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.form-options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -4px 0 24px;
+    font-size: 13.5px;
+}
+
+.form-options-row label {
+    display: flex !important;
+    align-items: center;
+    margin: 0 !important;
+    font-weight: 500 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    cursor: pointer;
+}
+
+.form-options-row a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+}
+
+.form-options-row a:hover {
+    color: #18bcbc;
+    text-decoration: underline;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f5f1ea;
+    color: #1b1f2d;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn-block:hover {
+    background: #e8e1d2;
+}
+
+.form-footer-note {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.form-footer-note a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.form-footer-note a:hover {
+    color: #18bcbc;
+}
+
+.form-card h3.section-title {
+    font-size: 16px;
+    color: #ffffff;
+    margin: 28px 0 6px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.form-card h3.section-title:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+/* Profile avatar header, on the dark glass card */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.profile-header strong {
+    color: #ffffff;
+}
+
+.profile-avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================
+   DELETE CONFIRMATION CARD
+========================== */
+
+.delete-card {
+    text-align: center;
+    border-top: 3px solid #ff6b6b;
+}
+
+.delete-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 107, 107, 0.18);
+    border: 1px solid rgba(255, 107, 107, 0.5);
+    color: #ff6b6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 auto 18px;
+}
+
+.delete-card h2 {
+    margin-bottom: 10px;
+}
+
+.delete-card p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 6px;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-danger {
+    background-color: #b00020;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #8f001a;
+}
+
+.delete-actions .btn-danger {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14.5px;
+}
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 30px 22px;
     }
 }

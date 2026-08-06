@@ -16,6 +16,8 @@ class Event(models.Model):
         RUNNING = "running", "Running club"
         YOGA = "yoga", "Yoga class"
         HIKE = "hike", "Group hike"
+        FOOTBAAL = "footbal", "Footbal game"
+        FITNESS = "fitness", "Fitness"
         OTHER = "other", "Other"
 
     organiser = models.ForeignKey(
@@ -33,6 +35,7 @@ class Event(models.Model):
     capacity = models.PositiveIntegerField(
         default=10, validators=[MinValueValidator(1)]
     )
+    image_url = models.URLField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

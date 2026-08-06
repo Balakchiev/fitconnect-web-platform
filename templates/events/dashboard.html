@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FitConnect{% endblock %}
+
+{% block content %}
+<style>
+  .events-page {
+    padding: 40px 0;
+  }
+  .event-card-top.no-image {
+    background: linear-gradient(135deg, #18bcbc, #0f242f);
+  }
+  .event-card-top h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-actions {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .card-actions form {
+    margin: 0;
+  }
+  .join-btn {
+    display: inline-block;
+    padding: 10px 17px;
+    border-radius: 9px;
+    background: #eef0f3;
+    color: #333;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .join-btn:hover {
+    background: #dfe2e6;
+  }
+</style>
+
+<div class="events-page">
+  <h1>My Dashboard</h1>
+  <p>Events you've joined.</p>
+
+  {% if joined_events %}
+    <div class="event-card-grid">
+      {% for event in joined_events %}
+        <article class="event-card">
+          <div class="event-card-top {% if not event.image_url %}no-image{% endif %}"
+               {% if event.image_url %}
+               style="background-image: linear-gradient(rgba(15,36,47,.45), rgba(15,36,47,.75)), url('{{ event.image_url }}');"
+               {% endif %}>
+            <span class="event-badge">{{ event.get_event_type_display }}</span>
+            <h3><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a></h3>
+          </div>
+
+          <div class="event-card-body">
+            <p><strong>Location:</strong> {{ event.location }}</p>
+            <p><strong>Date:</strong> {{ event.starts_at|date:"d F Y, H:i" }}</p>
+            <p>Organised by {{ event.organiser.username }}</p>
+
+            <div class="card-actions">
+              <a href="{% url 'event_detail' event.pk %}" class="event-card-link">View event</a>
+              <form method="post" action="{% url 'cancel_rsvp' event.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'dashboard' %}">
+                <button type="submit" class="join-btn">Cancel RSVP</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>You haven't joined any events yet. <a href="{% url 'events' %}">Browse events</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

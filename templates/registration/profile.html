@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - FitConnect{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card form-card--wide">
+    <div class="profile-header">
+      {% if profile.profile_picture_url %}
+        <img src="{{ profile.profile_picture_url }}" alt="{{ user.username }}" class="profile-avatar">
+      {% else %}
+        <div class="profile-avatar-placeholder">{{ user.username|first|upper }}</div>
+      {% endif %}
+      <div>
+        <strong>{{ user.username }}</strong>
+      </div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <h3 class="section-title">Account details</h3>
+      {{ user_form.as_p }}
+
+      <h3 class="section-title">Profile</h3>
+      {{ profile_form.as_p }}
+
+      <button type="submit" class="btn-block">Save changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,41 +1,25 @@
 {% extends "base.html" %}
 
 {% block title %}Register - FitConnect{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-<style>
-  form p label {
-    display: block;
-    margin-bottom: 4px;
-    font-weight: bold;
-  }
-  form p input {
-    display: block;
-    width: 320px;
-  }
-  form p .helptext {
-    display: block;
-    font-size: 0.85em;
-    color: #666;
-    margin-top: 2px;
-  }
-  .form-errors {
-    color: #b00020;
-    margin-bottom: 12px;
-  }
-</style>
+<div class="form-page">
+  <div class="form-card">
+    <h2>Create an account</h2>
+    <p class="form-subtitle">Join FitConnect to create local events.</p>
 
-<h2>Create an account</h2>
+    {% if form.non_field_errors %}
+      <div class="form-error-banner">{{ form.non_field_errors }}</div>
+    {% endif %}
 
-{% if form.non_field_errors %}
-  <p class="form-errors">{{ form.non_field_errors }}</p>
-{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-block">Register</button>
+    </form>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit" class="btn">Register</button>
-</form>
-
-<p>Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+    <p class="form-footer-note">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+  </div>
+</div>
 {% endblock %}

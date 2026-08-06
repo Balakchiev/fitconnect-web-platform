@@ -1,27 +1,25 @@
 {% extends "base.html" %}
 
-{% block content %}
-<style>
-  form p label {
-    display: block;        /* label on its own line */
-    margin-bottom: 4px;
-    font-weight: bold;
-  }
-  form p input,
-  form p select,
-  form p textarea {
-    display: block;        /* field starts under the label, all left-aligned */
-    width: 320px;
-  }
-  form p textarea {
-    height: 110px;
-  }
-</style>
+{% block title %}{% if editing %}Edit event{% else %}Create an event{% endif %} - FitConnect{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
 
-<h2>Create an event</h2>
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Create event</button>
-</form>
+{% block content %}
+<div class="form-page">
+  <div class="form-card form-card--wide">
+    <h2>{% if editing %}Edit event{% else %}Create an event{% endif %}</h2>
+    <p class="form-subtitle">
+      {% if editing %}
+        Update the details below and save your changes.
+      {% else %}
+        Fill in the details below to publish a new event.
+      {% endif %}
+    </p>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-block">{% if editing %}Save changes{% else %}Create event{% endif %}</button>
+    </form>
+  </div>
+</div>
 {% endblock %}
