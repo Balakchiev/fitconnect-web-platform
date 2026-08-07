@@ -1,38 +1,204 @@
 {% extends "base.html" %}
+
+{% block title %}{{ event.title }} - FitConnect{% endblock %}
+
 {% block content %}
+
 <style>
-  .owner-actions {
-    margin-top: 18px;
-    display: flex;
-    gap: 10px;
-  }
+    .event-detail-page {
+        padding: 50px 0;
+    }
+
+    .event-detail-card {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    .event-detail-card h1 {
+        margin: 0 0 24px;
+        font-size: 32px;
+        line-height: 1.25;
+        color: #1f2933;
+    }
+
+    .event-detail-badge {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: #e7f8f8;
+        color: #129ca1;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .event-detail-info {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 25px 0;
+    }
+
+    .event-detail-item {
+        background: #f7f8fa;
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .event-detail-item strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #1f2933;
+    }
+
+    .event-detail-item span {
+        color: #657184;
+    }
+
+    .event-detail-description {
+        margin-top: 25px;
+        padding-top: 25px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .event-detail-description h3 {
+        margin: 0 0 10px;
+        color: #1f2933;
+    }
+
+    .event-detail-description p {
+        margin: 0;
+        color: #657184;
+        line-height: 1.7;
+    }
+
+    .event-detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .event-detail-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 120px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .event-detail-btn-primary {
+        background: #18bcbc;
+        color: #ffffff;
+    }
+
+    .event-detail-btn-primary:hover {
+        background: #129ca1;
+    }
+
+    .event-detail-btn-danger {
+        background: #c8102e;
+        color: #ffffff;
+    }
+
+    .event-detail-btn-danger:hover {
+        background: #a90d27;
+    }
+
+    @media (max-width: 768px) {
+        .event-detail-page {
+            padding: 30px 15px;
+        }
+
+        .event-detail-card {
+            padding: 28px 22px;
+        }
+
+        .event-detail-info {
+            grid-template-columns: 1fr;
+        }
+
+        .event-detail-card h1 {
+            font-size: 27px;
+        }
+    }
 </style>
 
-<h2>{{ event.title }}</h2>
 
-{% if event.image_url %}
-  <img src="{{ event.image_url }}" alt="{{ event.title }}" style="max-width:100%; border-radius:8px; margin-bottom:16px;">
-{% endif %}
+<div class="event-detail-page">
 
-<p><strong>Type:</strong> {{ event.get_event_type_display }}</p>
-<p><strong>When:</strong> {{ event.starts_at|date:"D d M Y, H:i" }}</p>
-<p><strong>Where:</strong> {{ event.location }}</p>
-<p><strong>Organiser:</strong> {{ event.organiser.username }}</p>
+    <div class="event-detail-card">
 
-{% if event.description %}
-  <p>{{ event.description }}</p>
-{% endif %}
+        <span class="event-detail-badge">
+            {{ event.get_event_type_display }}
+        </span>
 
-<p><strong>Places:</strong> {{ event.spots_left }} / {{ event.capacity }} left</p>
+        <h1>{{ event.title }}</h1>
 
-{% if event.is_full %}
-  <p style="color:red;">This event is full.</p>
-{% endif %}
+        <div class="event-detail-info">
 
-{% if user == event.organiser %}
-  <div class="owner-actions">
-    <a href="{% url 'event_edit' event.pk %}" class="btn">Edit event</a>
-    <a href="{% url 'event_delete' event.pk %}" class="btn-danger">Delete event</a>
-  </div>
-{% endif %}
+            <div class="event-detail-item">
+                <strong>Location</strong>
+                <span>{{ event.location }}</span>
+            </div>
+
+            <div class="event-detail-item">
+                <strong>Date &amp; Time</strong>
+                <span>{{ event.starts_at|date:"d F Y, H:i" }}</span>
+            </div>
+
+            <div class="event-detail-item">
+                <strong>Organiser</strong>
+                <span>{{ event.organiser.username }}</span>
+            </div>
+
+            <div class="event-detail-item">
+                <strong>Places Left</strong>
+                <span>{{ event.spots_left }} / {{ event.capacity }}</span>
+            </div>
+
+        </div>
+
+        <div class="event-detail-description">
+            <h3>About this event</h3>
+            <p>{{ event.description }}</p>
+        </div>
+
+        {% if user == event.organiser %}
+
+            <div class="event-detail-actions">
+
+                <a
+                    href="{% url 'event_edit' event.pk %}"
+                    class="event-detail-btn event-detail-btn-primary"
+                >
+                    Edit Event
+                </a>
+
+                <a
+                    href="{% url 'event_delete' event.pk %}"
+                    class="event-detail-btn event-detail-btn-danger"
+                >
+                    Delete Event
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
 {% endblock %}

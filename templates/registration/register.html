@@ -4,22 +4,211 @@
 {% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-<div class="form-page">
-  <div class="form-card">
-    <h2>Create an account</h2>
-    <p class="form-subtitle">Join FitConnect to create local events.</p>
 
-    {% if form.non_field_errors %}
-      <div class="form-error-banner">{{ form.non_field_errors }}</div>
-    {% endif %}
+<style>
+    .register-page {
+        min-height: 650px;
+        padding: 60px 20px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+    }
 
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn-block">Register</button>
-    </form>
+    .register-card {
+        width: 100%;
+        max-width: 620px;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 42px 46px;
+        box-shadow: 0 22px 55px rgba(0, 0, 0, 0.10);
+    }
 
-    <p class="form-footer-note">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
-  </div>
+    .register-card h2 {
+        margin: 0 0 8px;
+        text-align: center;
+        color: #1f2933;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .register-subtitle {
+        margin: 0 0 32px;
+        text-align: center;
+        color: #6b7280;
+        font-size: 15px;
+    }
+
+    .register-card form p {
+        margin: 0 0 21px;
+    }
+
+    .register-card label {
+        display: block;
+        margin-bottom: 7px;
+        color: #26323f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .register-card input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 14px;
+        border: 1px solid #d8dee5;
+        border-radius: 10px;
+        background: #f8fafb;
+        color: #1f2933;
+        font-size: 15px;
+        outline: none;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+    }
+
+    .register-card input:focus {
+        border-color: #18bcbc;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(24, 188, 188, 0.13);
+    }
+
+    .register-card .helptext {
+        display: block;
+        margin-top: 7px;
+        color: #7a8696;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .register-card ul {
+        margin: 9px 0 0;
+        padding: 13px 18px 13px 34px;
+        background: #f5f7f9;
+        border-radius: 10px;
+        color: #697586;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .form-error-banner {
+        margin-bottom: 20px;
+        padding: 12px 15px;
+        border-radius: 10px;
+        background: #fff1f2;
+        color: #b42318;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .register-card .errorlist {
+        margin: 0 0 8px;
+        padding: 10px 14px;
+        list-style: none;
+        border-radius: 9px;
+        background: #fff1f2;
+        color: #b42318;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .register-btn {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 10px;
+        background: #18bcbc;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .register-btn:hover {
+        background: #129ca1;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(24, 188, 188, 0.22);
+    }
+
+    .register-footer-note {
+        margin: 25px 0 0;
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .register-footer-note a {
+        color: #129ca1;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .register-footer-note a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 650px) {
+        .register-page {
+            padding: 35px 15px;
+        }
+
+        .register-card {
+            padding: 32px 24px;
+            border-radius: 18px;
+        }
+
+        .register-card h2 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <h2>Create an account</h2>
+
+        <p class="register-subtitle">
+            Join FitConnect to create and discover local events.
+        </p>
+
+
+        {% if form.non_field_errors %}
+            <div class="form-error-banner">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="register-btn">
+                Register
+            </button>
+
+        </form>
+
+
+        <p class="register-footer-note">
+            Already have an account?
+            <a href="{% url 'login' %}">
+                Login here
+            </a>
+        </p>
+
+    </div>
+
 </div>
+
 {% endblock %}

@@ -1,6 +1,8 @@
 {% load static %}
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,76 +10,365 @@
     <title>{% block title %}FitConnect{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* ========================================
+           FINAL NAVIGATION POLISH
+        ======================================== */
+
+        .main-nav {
+            min-height: 82px;
+            padding: 0 44px;
+
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+
+            position: relative;
+            z-index: 100;
+        }
+
+        /* FitConnect logo */
+        .main-nav .logo {
+            display: flex;
+            align-items: center;
+            justify-self: start;
+        }
+
+        .main-nav .logo a {
+            color: #1f2933;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+        }
+
+        /* Middle navigation */
+        .main-nav .menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        /* Right side */
+        .main-nav .actions {
+            justify-self: end;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logout-form {
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        /* All navigation buttons */
+        .main-nav .btn-nav {
+            box-sizing: border-box;
+
+            min-width: 100px;
+            height: 44px;
+
+            padding: 0 18px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #18bcbc;
+            color: #ffffff;
+
+            border: none;
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .main-nav .btn-nav:hover {
+            background: #129ca1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(24, 188, 188, 0.22);
+        }
+
+        /* Current page */
+        .main-nav .btn-nav.active {
+            background: #0f9297;
+            box-shadow: 0 5px 12px rgba(15, 146, 151, 0.20);
+        }
+
+        /* Create Event slightly wider */
+        .main-nav .create-event-nav {
+            min-width: 130px;
+        }
+
+        /* Profile and Logout exactly equal */
+        .main-nav .account-btn {
+            width: 104px;
+            min-width: 104px;
+        }
+
+        /* Mobile / tablet */
+        @media (max-width: 1050px) {
+
+            .main-nav {
+                grid-template-columns: 1fr;
+                gap: 18px;
+
+                padding: 20px 25px;
+            }
+
+            .main-nav .logo,
+            .main-nav .menu,
+            .main-nav .actions {
+                justify-self: center;
+            }
+
+            .main-nav .menu,
+            .main-nav .actions {
+                flex-wrap: wrap;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .main-nav {
+                padding: 18px 15px;
+            }
+
+            .main-nav .menu {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .main-nav .actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .main-nav .btn-nav,
+            .main-nav .create-event-nav,
+            .main-nav .account-btn {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .logout-form {
+                flex: 1;
+            }
+        }
+    </style>
+
 </head>
+
 
 <body class="{% block body_class %}{% endblock %}">
 
-<nav>
+
+<nav class="main-nav">
+
+    <!-- Logo -->
     <div class="logo">
-        <a href="/">FitConnect</a>
+        <a href="/">
+            FitConnect
+        </a>
     </div>
 
+
+    <!-- Main navigation -->
     <div class="menu">
-        <a class="btn-nav" href="/">Home</a>
-        <a class="btn-nav" href="{% url 'events' %}">Events</a>
+
+        <a
+            class="btn-nav {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            href="/"
+        >
+            Home
+        </a>
+
+
+        <a
+            class="btn-nav
+            {% if request.resolver_match.url_name == 'events' or request.resolver_match.url_name == 'my_events' %}
+                active
+            {% endif %}"
+            href="{% url 'events' %}"
+        >
+            Events
+        </a>
+
 
         {% if user.is_authenticated %}
-            <a class="btn-nav" href="{% url 'dashboard' %}">Dashboard</a>
 
-            <a class="btn-nav" href="{% url 'event_create' %}">
+            <a
+                class="btn-nav {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                href="{% url 'dashboard' %}"
+            >
+                Dashboard
+            </a>
+
+
+            <a
+                class="btn-nav create-event-nav {% if request.resolver_match.url_name == 'event_create' %}active{% endif %}"
+                href="{% url 'event_create' %}"
+            >
                 Create Event
             </a>
+
         {% endif %}
+
     </div>
 
+
+    <!-- Account navigation -->
     <div class="actions">
+
         {% if user.is_authenticated %}
-            <a class="btn-nav" href="{% url 'profile' %}">Profile</a>
-            <form action="{% url 'logout' %}" method="post" class="logout-form">
+
+            <a
+                class="btn-nav account-btn {% if request.resolver_match.url_name == 'profile' %}active{% endif %}"
+                href="{% url 'profile' %}"
+            >
+                Profile
+            </a>
+
+
+            <form
+                action="{% url 'logout' %}"
+                method="post"
+                class="logout-form"
+            >
+
                 {% csrf_token %}
-                <button type="submit" class="btn-nav">Logout</button>
+
+                <button
+                    type="submit"
+                    class="btn-nav account-btn"
+                >
+                    Logout
+                </button>
+
             </form>
+
+
         {% else %}
-            <a class="btn-nav" href="{% url 'login' %}">Login</a>
-            <a class="btn-nav" href="{% url 'register' %}">Register</a>
+
+            <a
+                class="btn-nav account-btn {% if request.resolver_match.url_name == 'login' %}active{% endif %}"
+                href="{% url 'login' %}"
+            >
+                Login
+            </a>
+
+
+            <a
+                class="btn-nav account-btn {% if request.resolver_match.url_name == 'register' %}active{% endif %}"
+                href="{% url 'register' %}"
+            >
+                Register
+            </a>
+
         {% endif %}
+
     </div>
+
 </nav>
 
+
 <main class="container">
+
     {% if messages %}
-      <ul class="messages">
-        {% for message in messages %}
-          <li class="message {{ message.tags }}">{{ message }}</li>
-        {% endfor %}
-      </ul>
+
+        <ul class="messages">
+
+            {% for message in messages %}
+
+                <li class="message {{ message.tags }}">
+                    {{ message }}
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
     {% endif %}
+
+
     {% block content %}
     {% endblock %}
+
 </main>
 
+
 <footer class="site-footer">
+
     <div class="footer-inner">
+
         <div class="footer-brand">
+
             <h3>FitConnect</h3>
-            <p>Bringing local fitness communities together.</p>
+
+            <p>
+                Bringing local fitness communities together.
+            </p>
+
         </div>
+
 
         <div class="footer-links">
-            <a>LinkedIn:</a>
-            <a href="https://www.linkedin.com/in/yosif-yosifov-b6a755281/">Yosif</a>
-            <a href="https://www.linkedin.com/in/mario-balakchiev-597bb0263/">Mario</a>
-            <a href="https://www.linkedin.com/in/lyubomira-nacheva-kobakova-94552238b/">Lyubomira</a>
-            <a href="https://www.linkedin.com/in/boryana-rakova-918ab312b/">Boriana</a>
 
-            
+            <span>LinkedIn:</span>
+
+            <a href="https://www.linkedin.com/in/yosif-yosifov-b6a755281/">
+                Yosif
+            </a>
+
+            <a href="https://www.linkedin.com/in/mario-balakchiev-597bb0263/">
+                Mario
+            </a>
+
+            <a href="https://www.linkedin.com/in/lyubomira-nacheva-kobakova-94552238b/">
+                Lyubomira
+            </a>
+
+            <a href="https://www.linkedin.com/in/boryana-rakova-918ab312b/">
+                Boriana
+            </a>
+
         </div>
+
 
         <div class="footer-copy">
-            <p>&copy; 2026 FitConnect</p>
+
+            <p>
+                © 2026 FitConnect
+            </p>
+
         </div>
+
     </div>
+
 </footer>
+
 
 </body>
 </html>

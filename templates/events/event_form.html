@@ -1,25 +1,193 @@
 {% extends "base.html" %}
 
-{% block title %}{% if editing %}Edit event{% else %}Create an event{% endif %} - FitConnect{% endblock %}
+{% block title %}
+    {% if editing %}Edit event{% else %}Create an event{% endif %} - FitConnect
+{% endblock %}
+
 {% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-<div class="form-page">
-  <div class="form-card form-card--wide">
-    <h2>{% if editing %}Edit event{% else %}Create an event{% endif %}</h2>
-    <p class="form-subtitle">
-      {% if editing %}
-        Update the details below and save your changes.
-      {% else %}
-        Fill in the details below to publish a new event.
-      {% endif %}
-    </p>
 
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn-block">{% if editing %}Save changes{% else %}Create event{% endif %}</button>
-    </form>
-  </div>
+<style>
+    .event-form-page {
+        min-height: 700px;
+        padding: 70px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .event-form-card {
+        width: 100%;
+        max-width: 650px;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 42px 46px;
+        box-shadow: 0 22px 55px rgba(0, 0, 0, 0.10);
+    }
+
+    .event-form-card h2 {
+        margin: 0 0 8px;
+        text-align: center;
+        color: #1f2933;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .event-form-subtitle {
+        margin: 0 0 32px;
+        text-align: center;
+        color: #6b7280;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .event-form-card form p {
+        margin: 0 0 21px;
+    }
+
+    .event-form-card label {
+        display: block;
+        margin-bottom: 7px;
+        color: #26323f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .event-form-card input,
+    .event-form-card textarea,
+    .event-form-card select {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid #d8dee5;
+        border-radius: 10px;
+        background: #f8fafb;
+        color: #1f2933;
+        font-size: 15px;
+        font-family: inherit;
+        outline: none;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+    }
+
+    .event-form-card input,
+    .event-form-card select {
+        min-height: 48px;
+    }
+
+    .event-form-card textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .event-form-card input:focus,
+    .event-form-card textarea:focus,
+    .event-form-card select:focus {
+        border-color: #18bcbc;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(24, 188, 188, 0.13);
+    }
+
+    .event-form-card .helptext {
+        display: block;
+        margin-top: 7px;
+        color: #7a8696;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .event-form-card .errorlist {
+        margin: 0 0 8px;
+        padding: 10px 14px;
+        list-style: none;
+        border-radius: 9px;
+        background: #fff1f2;
+        color: #b42318;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .event-submit-btn {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 6px;
+        border: none;
+        border-radius: 10px;
+        background: #18bcbc;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .event-submit-btn:hover {
+        background: #129ca1;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(24, 188, 188, 0.22);
+    }
+
+    @media (max-width: 680px) {
+        .event-form-page {
+            padding: 40px 15px;
+        }
+
+        .event-form-card {
+            padding: 32px 24px;
+            border-radius: 18px;
+        }
+
+        .event-form-card h2 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+
+<div class="event-form-page">
+
+    <div class="event-form-card">
+
+        <h2>
+            {% if editing %}
+                Edit event
+            {% else %}
+                Create an event
+            {% endif %}
+        </h2>
+
+        <p class="event-form-subtitle">
+            {% if editing %}
+                Update the details below and save your changes.
+            {% else %}
+                Fill in the details below to publish a new event.
+            {% endif %}
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="event-submit-btn">
+                {% if editing %}
+                    Save Changes
+                {% else %}
+                    Create Event
+                {% endif %}
+            </button>
+
+        </form>
+
+    </div>
+
 </div>
+
 {% endblock %}
