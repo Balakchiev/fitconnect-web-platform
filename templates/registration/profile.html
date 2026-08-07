@@ -4,30 +4,208 @@
 {% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-<div class="form-page">
-  <div class="form-card form-card--wide">
-    <div class="profile-header">
-      {% if profile.profile_picture_url %}
-        <img src="{{ profile.profile_picture_url }}" alt="{{ user.username }}" class="profile-avatar">
-      {% else %}
-        <div class="profile-avatar-placeholder">{{ user.username|first|upper }}</div>
-      {% endif %}
-      <div>
-        <strong>{{ user.username }}</strong>
-      </div>
+
+<style>
+    .profile-page {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 55px 20px 70px;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 680px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 38px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.10);
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e7ebef;
+    }
+
+    .profile-avatar,
+    .profile-avatar-placeholder {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .profile-avatar-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #18bccb, #0f8e97);
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .profile-user-info h2 {
+        margin: 0 0 5px;
+        color: #1f2933;
+        font-size: 26px;
+    }
+
+    .profile-user-info p {
+        margin: 0;
+        color: #667085;
+        font-size: 14px;
+    }
+
+    .profile-section {
+        margin-bottom: 30px;
+    }
+
+    .profile-section-title {
+        margin: 0 0 16px;
+        color: #1f2933;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .profile-form p {
+        margin-bottom: 18px;
+    }
+
+    .profile-form label {
+        display: block;
+        margin-bottom: 7px;
+        color: #1f2933;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .profile-form input,
+    .profile-form textarea,
+    .profile-form select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #d7dde4;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #1f2933;
+        font-size: 14px;
+        font-family: inherit;
+        transition: 0.2s ease;
+    }
+
+    .profile-form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .profile-form input:focus,
+    .profile-form textarea:focus,
+    .profile-form select:focus {
+        outline: none;
+        border-color: #18bccb;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(24, 188, 203, 0.12);
+    }
+
+    .profile-form .helptext {
+        display: block;
+        margin-top: 6px;
+        color: #7a8699;
+        font-size: 12px;
+    }
+
+    .profile-form ul.errorlist {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        color: #c8102e;
+        font-size: 13px;
+    }
+
+    .profile-save-btn {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 18px;
+        background: #18bccb;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .profile-save-btn:hover {
+        background: #129999;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+        .profile-card {
+            padding: 26px 20px;
+        }
+
+        .profile-header {
+            align-items: flex-start;
+        }
+
+        .profile-avatar,
+        .profile-avatar-placeholder {
+            width: 64px;
+            height: 64px;
+        }
+    }
+</style>
+
+<div class="profile-page">
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            {% if profile.profile_picture_url %}
+                <img
+                    src="{{ profile.profile_picture_url }}"
+                    alt="{{ user.username }}"
+                    class="profile-avatar"
+                >
+            {% else %}
+                <div class="profile-avatar-placeholder">
+                    {{ user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="profile-user-info">
+                <h2>{{ user.username }}</h2>
+                <p>Manage your FitConnect profile and account details.</p>
+            </div>
+
+        </div>
+
+        <form method="post" class="profile-form">
+            {% csrf_token %}
+
+            <div class="profile-section">
+                <h3 class="profile-section-title">Account details</h3>
+                {{ user_form.as_p }}
+            </div>
+
+            <div class="profile-section">
+                <h3 class="profile-section-title">Profile</h3>
+                {{ profile_form.as_p }}
+            </div>
+
+            <button type="submit" class="profile-save-btn">
+                Save Changes
+            </button>
+        </form>
+
     </div>
-
-    <form method="post">
-      {% csrf_token %}
-
-      <h3 class="section-title">Account details</h3>
-      {{ user_form.as_p }}
-
-      <h3 class="section-title">Profile</h3>
-      {{ profile_form.as_p }}
-
-      <button type="submit" class="btn-block">Save changes</button>
-    </form>
-  </div>
 </div>
+
 {% endblock %}
